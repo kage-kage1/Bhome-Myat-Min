@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Profile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <h1 id="title">ကိုယ်ရေးရာဇဝင်</h1>
+      <div class="header-controls">
+        <div class="lang-switch">
+          <label for="language">Language</label>
+          <select id="language" aria-label="Change language">
+            <option value="mm">မြန်မာ</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="admin-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="adminMode">
+            <span class="slider"></span>
+          </label>
+          <span id="adminLabel">Admin</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card card--profile">
+      <div class="avatar">
+        <img id="avatarImg" class="avatar-img" alt="Profile" />
+        <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">BM</div>
+      </div>
+      <div class="info">
+        <div class="name-section">
+          <h2 id="name">ကိုရေးရာဇ</h2>
+          <button class="edit-btn" id="editNameBtn">ပြင်မည်</button>
+        </div>
+        <div id="nameEdit" class="edit-form" style="display: none;">
+          <input type="text" id="nameInput" placeholder="နာမည်ရေးပါ..." maxlength="50">
+          <div class="edit-actions">
+            <button id="saveNameBtn">သိမ်းမည်</button>
+            <button id="cancelNameBtn">ပယ်ဖျက်မည်</button>
+          </div>
+        </div>
+        <ul class="facts">
+          <li>
+            <span class="label" data-i18n="ageLabel">အသက်</span>:
+            <span id="age">27</span>
+          </li>
+          <li>
+            <span class="label" data-i18n="birthplaceLabel">ဇာတိ</span>:
+            <span id="birthplace">တောင်းကြီး</span>
+          </li>
+          <li>
+            <span class="label" data-i18n="currentLabel">လက်ရှိနေထိုင်ရာ</span>:
+            <span id="current">ထိုင်းနိုင်ငံ / ဘန်ကောက်</span>
+          </li>
+          <li>
+            <span class="label" data-i18n="jobLabel">အလုပ်အကိုင်</span>:
+            <span id="job">စာသောက်ဆိုင်စီမံခန့်ခွဲမှု</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h3 id="aboutTitle">ကိုယ်ရေးရာဇဝင်</h3>
+        <button class="edit-btn admin-only" data-edit="about" id="editAboutBtn">ပြင်မည်</button>
+      </div>
+      <div id="aboutView">
+        <p id="about"></p>
+      </div>
+      <div id="aboutEdit" class="edit-form admin-only" style="display: none;">
+        <textarea id="aboutTextarea" rows="4" placeholder="ကိုယ်ရေးရာဇဝင် ရေးပါ..."></textarea>
+        <div class="edit-actions">
+          <button id="saveAboutBtn">သိမ်းမည်</button>
+          <button id="cancelAboutBtn">ပယ်ဖျက်မည်</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h3 id="skillsTitle">ကျွမ်းကျင်မှုများ</h3>
+        <button class="edit-btn admin-only" data-edit="skills" id="editSkillsBtn">ပြင်မည်</button>
+      </div>
+      <div id="skillsView">
+        <ul id="skills" class="tags"></ul>
+      </div>
+      <div id="skillsEdit" class="edit-form admin-only" style="display: none;">
+        <input type="text" id="newSkillInput" placeholder="ကျွမ်းကျင်မှု ထည့်ပါ...">
+        <button id="addSkillBtn">ထည့်မည်</button>
+        <ul id="skillsEditList" class="edit-skills-list"></ul>
+        <div class="edit-actions">
+          <button id="saveSkillsBtn">သိမ်းမည်</button>
+          <button id="cancelSkillsBtn">ပယ်ဖျက်မည်</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Posts Section -->
+    <section class="card posts-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h3 id="postsTitle">ပို့စ်များ</h3>
+          <span class="posts-count" id="postsCount">0 posts</span>
+        </div>
+        <button class="edit-btn admin-only" data-edit="posts" id="editPostsBtn">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-text">ပြင်မည်</span>
+        </button>
+      </div>
+      
+      <div class="post-controls admin-only" id="postControls" style="display: none;">
+        <div class="new-post-form">
+          <div class="post-form-header">
+            <h4>📝 Create New Post</h4>
+          </div>
+          
+          <div class="post-form-content">
+            <div class="textarea-wrapper">
+              <textarea id="newPostText" placeholder="What's on your mind? Share your thoughts..." rows="4" maxlength="500"></textarea>
+              <div class="char-counter">
+                <span id="charCount">0</span>/500
+              </div>
+            </div>
+            
+            <div class="post-media-section">
+              <div class="media-header">
+                <span class="media-title">📷 Add Media</span>
+              </div>
+              
+              <div class="post-media-controls">
+                <label for="postImageFile" class="post-media-btn primary">
+                  <span class="btn-icon">📁</span>
+                  <span>Choose Files</span>
+                </label>
+                <input id="postImageFile" type="file" accept="image/*" multiple style="display: none;" />
+                
+                <div class="url-input-group">
+                  <input id="postImageUrl" type="url" placeholder="Or paste image URL here..." />
+                  <button id="addPostImageUrl" type="button" class="post-media-btn secondary">
+                    <span class="btn-icon">🔗</span>
+                    <span>Add URL</span>
+                  </button>
+                </div>
+              </div>
+              
+              <div id="postImagePreview" class="post-image-preview"></div>
+            </div>
+            
+            <div class="post-actions">
+              <button id="publishPostBtn" type="button" class="btn-primary">
+                <span class="btn-icon">🚀</span>
+                <span>Publish Post</span>
+              </button>
+              <button id="clearPostBtn" type="button" class="btn-secondary">
+                <span class="btn-icon">🗑️</span>
+                <span>Clear All</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="posts-feed">
+        <div id="postsContainer" class="posts-container">
+          <!-- Posts will be dynamically added here -->
+        </div>
+        
+        <div class="empty-posts-state" id="emptyPostsState" style="display: none;">
+          <div class="empty-icon">📝</div>
+          <h4>No posts yet</h4>
+          <p>Start sharing your thoughts and experiences!</p>
+          <button class="btn-primary admin-only" onclick="document.getElementById('editPostsBtn').click()">
+            Create First Post
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photos gallery -->
+    <section class="card">
+      <div class="section-header">
+        <h3 id="photosTitle">ဓာတ်ပုံများ</h3>
+        <button class="edit-btn admin-only" data-edit="photos" id="editPhotosBtn">ပြင်မည်</button>
+      </div>
+
+      <div class="photo-controls admin-only" id="photoControls" style="display: none;">
+        <label for="photoFile" id="addPhotoDeviceLabel">ဖိုင်မှ ဓာတ်ပုံထည့်ရန်</label>
+        <input id="photoFile" type="file" accept="image/*" />
+
+        <label for="photoUrl" id="addPhotoUrlLabel">URL မှ ထည့်ရန်</label>
+        <div class="url-add">
+          <input id="photoUrl" type="url" placeholder="https://example.com/photo.jpg" />
+          <button id="addUrlButton" type="button">ထည့်မည်</button>
+        </div>
+
+        <p class="hint" id="setAsAvatarHint">
+          ဓာတ်ပုံကို နှိပ်၍ Profile ပုံအဖြစ် သတ်မှတ်နိုင်ပါတယ်။
+        </p>
+      </div>
+
+      <ul id="gallery" class="gallery"></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h3 id="contactTitle">ဆက်သွယ်ရန်</h3>
+        <button class="edit-btn admin-only" data-edit="contact" id="editContactBtn">ပြင်မည်</button>
+      </div>
+      
+      <div id="contactView">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-label" data-i18n="emailLabel">အီးမေးလိပ်စာ</span>
+              <a id="email" href="#" rel="noopener noreferrer" class="contact-value"></a>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-label" data-i18n="phoneLabel">ဖုန်း</span>
+              <span id="phone" class="contact-value"></span>
+            </div>
+          </div>
+          
+          <div class="contact-item social-section">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-label" data-i18n="socialLabel">နှစ်သက်ရာလင့်များ</span>
+              <div class="social-links">
+                <a id="facebookLink" href="#" target="_blank" rel="noopener noreferrer" class="social-link facebook">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+                
+                <a id="tiktokLink" href="#" target="_blank" rel="noopener noreferrer" class="social-link tiktok">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+                
+                <a id="telegramLink" href="#" target="_blank" rel="noopener noreferrer" class="social-link telegram">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                  </svg>
+                  <span>Telegram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="contactEdit" class="edit-form admin-only" style="display: none;">
+        <div class="contact-edit-section">
+          <label for="emailEdit" class="admin-only">အီးမေးလိပ်စာ:</label>
+          <input type="email" id="emailEdit" placeholder="example@email.com" class="admin-only">
+        </div>
+        
+        <div class="contact-edit-section">
+          <label for="phoneEdit" class="admin-only">ဖုန်းနံပါတ်:</label>
+          <input type="text" id="phoneEdit" placeholder="+95 9 123 456 789" class="admin-only">
+        </div>
+        
+        <div class="contact-edit-section">
+          <label for="facebookEdit" class="admin-only">Facebook လင့်:</label>
+          <input type="url" id="facebookEdit" placeholder="https://facebook.com/username" class="admin-only">
+        </div>
+        
+        <div class="contact-edit-section">
+          <label for="tiktokEdit" class="admin-only">TikTok လင့်:</label>
+          <input type="url" id="tiktokEdit" placeholder="https://tiktok.com/@username" class="admin-only">
+        </div>
+        
+        <div class="contact-edit-section">
+          <label for="telegramEdit" class="admin-only">Telegram လင့်:</label>
+          <input type="url" id="telegramEdit" placeholder="https://t.me/username" class="admin-only">
+        </div>
+        
+        <div class="edit-actions">
+          <button id="saveContactBtn" class="admin-only">သိမ်းမည်</button>
+          <button id="cancelContactBtn" class="admin-only">ပယ်ဖျက်မည်</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+    <div class="admin-container">
+      <div class="admin-header">
+        <h2 id="adminDashboardTitle">Admin Dashboard</h2>
+        <button id="closeAdminDashboard" class="close-dashboard-btn">&times;</button>
+      </div>
+      
+      <div class="admin-content">
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="content">Content</button>
+          <button class="admin-tab" data-tab="contact">Contact</button>
+          <button class="admin-tab" data-tab="posts">Posts</button>
+          <button class="admin-tab" data-tab="photos">Photos</button>
+          <button class="admin-tab" data-tab="settings">Settings</button>
+        </div>
+        
+        <!-- Content Tab -->
+        <div id="contentTab" class="admin-tab-content active">
+          <div class="admin-section">
+            <h4>About Section</h4>
+            <textarea id="adminAboutTextarea" rows="4" placeholder="Write about section..."></textarea>
+            <button id="saveAdminAbout" class="admin-save-btn">Save About</button>
+          </div>
+          
+          <div class="admin-section">
+            <h4>Skills Management</h4>
+            <div class="skill-input-group">
+              <input type="text" id="adminNewSkillInput" placeholder="Add new skill...">
+              <button id="adminAddSkillBtn" class="admin-add-btn">Add Skill</button>
+            </div>
+            <ul id="adminSkillsList" class="admin-skills-list"></ul>
+            <button id="saveAdminSkills" class="admin-save-btn">Save Skills</button>
+          </div>
+        </div>
+        
+        <!-- Contact Tab -->
+        <div id="contactTab" class="admin-tab-content">
+          <div class="admin-section">
+            <h4>📞 Contact Information Management</h4>
+            
+            <div class="admin-contact-form">
+              <div class="contact-form-section">
+                <label for="adminEmailInput">📧 Email Address</label>
+                <input type="email" id="adminEmailInput" placeholder="example@email.com">
+              </div>
+              
+              <div class="contact-form-section">
+                <label for="adminPhoneInput">📱 Phone Number</label>
+                <input type="text" id="adminPhoneInput" placeholder="+95 9 123 456 789">
+              </div>
+              
+              <div class="contact-form-section">
+                <label for="adminFacebookInput">📘 Facebook Profile</label>
+                <input type="url" id="adminFacebookInput" placeholder="https://facebook.com/username">
+              </div>
+              
+              <div class="contact-form-section">
+                <label for="adminTiktokInput">🎵 TikTok Profile</label>
+                <input type="url" id="adminTiktokInput" placeholder="https://tiktok.com/@username">
+              </div>
+              
+              <div class="contact-form-section">
+                <label for="adminTelegramInput">✈️ Telegram Contact</label>
+                <input type="url" id="adminTelegramInput" placeholder="https://t.me/username">
+              </div>
+              
+              <div class="admin-contact-actions">
+                <button id="saveContactBtn" class="admin-save-btn">💾 Save Contact Info</button>
+                <button id="resetContactBtn" class="admin-danger-btn">🔄 Reset to Default</button>
+              </div>
+            </div>
+            
+            <div class="contact-preview-section">
+              <h5>📋 Current Contact Display</h5>
+              <div class="contact-preview">
+                <div class="preview-item">
+                  <span class="preview-label">Email:</span>
+                  <span id="previewEmail">-</span>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">Phone:</span>
+                  <span id="previewPhone">-</span>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">Facebook:</span>
+                  <span id="previewFacebook">-</span>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">TikTok:</span>
+                  <span id="previewTiktok">-</span>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">Telegram:</span>
+                  <span id="previewTelegram">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Posts Tab -->
+        <div id="postsTab" class="admin-tab-content">
+          <div class="admin-section">
+            <div class="admin-section-header">
+              <h4>📝 Posts Management</h4>
+              <div class="admin-stats">
+                <span class="stat-item">
+                  <span class="stat-number" id="adminPostsCount">0</span>
+                  <span class="stat-label">Total Posts</span>
+                </span>
+              </div>
+            </div>
+            
+            <div class="admin-post-form">
+              <div class="form-section">
+                <label class="form-label">✍️ Write Your Post</label>
+                <div class="textarea-wrapper">
+                  <textarea id="adminPostText" rows="5" placeholder="Share your thoughts, experiences, or updates..." maxlength="1000"></textarea>
+                  <div class="char-counter">
+                    <span id="adminCharCount">0</span>/1000
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-section">
+                <label class="form-label">🖼️ Add Media</label>
+                <div class="admin-post-media">
+                  <div class="upload-options">
+                    <label for="adminPostImageFile" class="upload-card">
+                      <div class="upload-icon">📁</div>
+                      <div class="upload-text">
+                        <strong>Choose Files</strong>
+                        <small>Upload from device</small>
+                      </div>
+                    </label>
+                    <input id="adminPostImageFile" type="file" accept="image/*" multiple style="display: none;" />
+                    
+                    <div class="upload-divider">
+                      <span>OR</span>
+                    </div>
+                    
+                    <div class="url-upload-card">
+                      <div class="url-input-group">
+                        <input id="adminPostImageUrl" type="url" placeholder="Paste image URL here..." />
+                        <button id="adminAddPostImageUrl" class="url-add-btn">
+                          <span>🔗</span>
+                          Add
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div id="adminPostImagePreview" class="admin-post-image-preview"></div>
+              </div>
+              
+              <div class="admin-post-actions">
+                <button id="adminPublishPostBtn" class="btn-primary">
+                  <span class="btn-icon">🚀</span>
+                  <span>Publish Post</span>
+                </button>
+                <button id="adminClearPostBtn" class="btn-secondary">
+                  <span class="btn-icon">🗑️</span>
+                  <span>Clear Form</span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="admin-posts-list">
+              <div class="list-header">
+                <h5>📋 Published Posts</h5>
+                <div class="list-actions">
+                  <button class="btn-small" onclick="location.reload()">
+                    <span>🔄</span>
+                    Refresh
+                  </button>
+                </div>
+              </div>
+              <div id="adminPostsList" class="admin-posts-container"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Photos Tab -->
+        <div id="photosTab" class="admin-tab-content">
+          <div class="admin-section">
+            <h4>Photo Management</h4>
+            <div class="photo-upload-area">
+              <label for="adminPhotoFile" class="upload-label">
+                <span class="upload-icon">📁</span>
+                <span>Choose from device</span>
+              </label>
+              <input id="adminPhotoFile" type="file" accept="image/*" style="display: none;" />
+            </div>
+            
+            <div class="url-input-group">
+              <input id="adminPhotoUrl" type="url" placeholder="https://example.com/photo.jpg" />
+              <button id="adminAddUrlButton" class="admin-add-btn">Add from URL</button>
+            </div>
+            
+            <div class="admin-gallery-preview">
+              <h5>Current Photos</h5>
+              <div id="adminGalleryList" class="admin-gallery-grid"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Settings Tab -->
+        <div id="settingsTab" class="admin-tab-content">
+          <div class="admin-section">
+            <h4>Dashboard Settings</h4>
+            <div class="setting-item">
+              <label for="adminNameChange">Profile Name</label>
+              <input type="text" id="adminNameChange" placeholder="Enter profile name..." maxlength="50">
+              <button id="adminChangeNameBtn" class="admin-save-btn">Update Name</button>
+            </div>
+            
+            <div class="setting-item">
+              <label for="adminPasswordChange">Change Password</label>
+              <input type="password" id="adminPasswordChange" placeholder="New password...">
+              <button id="changePasswordBtn" class="admin-save-btn">Update Password</button>
+            </div>
+            
+            <div class="setting-item">
+              <label>Export Data</label>
+              <button id="exportDataBtn" class="admin-export-btn">Export Profile Data</button>
+            </div>
+            
+            <div class="setting-item">
+              <label>Reset Profile</label>
+              <button id="resetProfileBtn" class="admin-danger-btn">Reset All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Password Modal -->
+  <div id="passwordModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Admin Access</h3>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalMessage">Admin panel ကို ဝင်ရောက်ဖို့ password လိုအပ်ပါတယ်။</p>
+        <div class="password-input-group">
+          <input type="password" id="passwordInput" placeholder="Password ရိုက်ပါ..." />
+          <button id="showPasswordBtn" class="show-password-btn" type="button">👁️</button>
+        </div>
+        <div class="modal-actions">
+          <button id="confirmPassword" class="btn btn-primary">ဝင်ရောက်မည်</button>
+          <button id="cancelPassword" class="btn btn-secondary">ပယ်ဖျက်မည်</button>
+        </div>
+        <div id="errorMessage" class="error-message" style="display: none;">
+          Password မှားနေပါတယ်။ ထပ်စမ်းကြည့်ပါ။
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <p id="footer">© <span id="year"></span> Profile</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
